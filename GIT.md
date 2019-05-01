@@ -3,9 +3,14 @@
 - GIT Commands
     - git status: status of the git
     - git add: to add the file to the git stage. 
-    - git commit -m "message"
+    - git commit:
+      git add filname
+      git commit -m "message"
+      git commit -am "Commit message"     //this is express commit instead of first add and then commit.
+      
     - git show   : To show the history of last commit.
     - git log: To see the history of the all commits. 
+    - git log --oneline: to see the history in one line.
     - notepad file.txt : to open a file.
 
     - Backout already added changes:
@@ -36,19 +41,51 @@
    - Difference :
 
      git diff:   To see the difference before changes and after change. It will show in command prompt. <br/>
-     git difftool : to see the difference in Difftool instead of cmd.
-     git diff master branch1  : to see the difference of master and another branch
+     git difftool : to see the difference in Difftool instead of cmd.<br/>
+     git diff master branch1  : to see the difference of master and another branch<br/>
 
    - Merging: First switch to the branch/master to where you want to merge your changes.
  
-     git checkout master    // want to merge changes from branch1 to master. So checkout master branch.
-     git merge branch1    // it will merge the branch1 branch changes in to the master. Thats all. 
+     git checkout master    // want to merge changes from branch1 to master. So checkout master branch.<br/>
+     git merge branch1    // it will merge the branch1 branch changes in to the master. Thats all. <br/>
 
   - Deleting branch: Once we merged all branch changes in to the master. No need to maintain branch, so we can delete the branch. 
     
-     git branch -d branchname.
+     git branch -d branchname.<br/>
 
-  - 
+  - GIT Tagging: After commits, if we want mark it as a Milestone release , we can mark it as tags. Tags are just labels, we can mark it as any arbitrary commit point. 
+
+    git tag tagname   // to mark it as a tag.<br/>
+    git tag --list   // to see all the list of tags.<br/>
+    git tag -a V1.0 -m "Release 1.0"  //Annotated tags.  <br/>
+
+   Diff between annotated tag and general tag: If we want to see the info of list of files which we have modified and commits all we can see if we use annotated tags. How can we see?, See below<br/>
+   git show V1.0
+  
+
+    git tag -d tagname    // to delete the tags. <br/>
+
+  - GIT Stashing: If we don't want to commit the middle of the working file, and want to commit other file we will use Stashing. Whatever we use stashing we not going to loose the changes which we have made.  
+
+    git stash      // to stash the already modified changes and revert back to previous commits.<br/>
+    git stash list    // to see the list of stashes<br/>
+    git stash pop   // To revert back the stashing changes. <br/>
+
+  - GIT RESET and Reflog:
+    RESET is is 3 types: <br/>
+    - SOFT: It will change to the different commit point and also maintains the current modified files. least distraction. Only head will change to the branch. <br/>
+
+       git reset 25219da --soft<br/>
+    - MIXED: Its a Default one. It almost works likes as SOFT. All files will be unstaged.<br/>
+       git reset 25219da --mixed<br/><br/>
+    - HARD: Its most distraction one. We will loose all the pending changes will be wiped out. Its a hard reset to the commit point. <br/>
+       git reset 25219da --hard<br/> 
+
+  - GIT Reflog: Git log shows all the commits which we have made. RefLog shows all the actions which have a made. If we want to move back/forwards commits. We will use reflog. 
+  
+      git reflog      // to show the all the actions. <br/> 
+      git reset 25219da --hard  // to move to the branch. 
+    
 
 
     
