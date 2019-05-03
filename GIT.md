@@ -3,6 +3,7 @@
 - GIT Commands
     - git status: status of the git
     - git add: to add the file to the git stage. 
+    - git rm --cached FileName   // its works exactly revers of add. means Whatever we have added , it will delete from stage. 
     - git commit:
       git add filname
       git commit -m "message"
@@ -86,6 +87,10 @@
       git reflog      // to show the all the actions. <br/> 
       git reset 25219da --hard  // to move to the branch. 
     
+  - GIT Revert: Rebase would revert to the previous commit in locally, if we want to revert back the Remote commits. we will use GIT Revert. 
+
+     git Revert HEAD~1  // this 1 means, it will revert back to the previous 1 commits. We can mentioned any number. 
+
 
 
     
