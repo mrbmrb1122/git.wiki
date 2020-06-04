@@ -23,6 +23,10 @@
        git reset HEAD README.md   // file name<br/>
        git checkout -- README.md  // Now its done reset to previous. <br/>
 
+If we want revert back the changes:
+git reset 4ced31c4d5c1e870d5f
+git push --force
+
     - Alias: If its a longer command, we can add it as a alias. 
 
       git config --global alias.hist  "log --oneline --graph --decorate --all"     // it will adds to the global alias <br/>
